@@ -1,0 +1,81 @@
+package main
+import (
+	"fmt"
+	"time"
+
+)
+
+
+
+//
+func entryGuideLines () string {
+   text :=`
+Welcome to Your Expenses Tracker 
+---------------------------------------------------
+Choose an option:
+1. Add Expense
+2. View Expense
+3. Delete Expense
+4. View Total
+5. Exit
+	
+Enter your option:`
+
+	return text
+}  
+
+// Add Expenses
+
+type EXPENSESDATA struct {
+	Name string;
+	Amount int;
+	DateTime string;
+
+}
+
+func addExpensesFunc(expensesData []EXPENSESDATA ) []EXPENSESDATA {
+	 var expenseName string;
+   var expenseAmount int;
+   
+   timeStamp := time.Now()
+
+//    Print expense description
+ fmt.Print("Enter Expenses Description:")
+	fmt.Scanln(&expenseName)
+fmt.Print("Enter Amount:")
+fmt.Scanln(&expenseAmount)
+
+ 
+ expensesData = append(expensesData, 
+	EXPENSESDATA{Name: expenseName, Amount: expenseAmount, DateTime: timeStamp.Format("02-Jan-2006 03:04PM")})
+
+	fmt.Println("Expense", expenseName, "of", expenseAmount, "has been added succesfully" )
+
+	return expensesData
+}
+
+
+func main(){
+	allExpenses := []EXPENSESDATA{}
+	
+	for {
+	// Show Menu
+	fmt.Print(entryGuideLines())
+
+	// Take Option
+	var options int;
+	fmt.Scanln(&options)
+
+	
+	switch options{
+	case 1:
+		allExpenses = addExpensesFunc(allExpenses)
+	case 2:
+
+	}
+
+	fmt.Println("\n Enter to continue")
+	fmt.Scanln()
+	
+}
+}
