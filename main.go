@@ -65,11 +65,46 @@ func viewExpensesFunc (expensesData []EXPENSESDATA){
 }
 
 // Delete Expenses
-func deleteExpense() {
+func deleteExpense(remainedExpenses []EXPENSESDATA) []EXPENSESDATA {
 
-	fmt.Print("Enter ")
+	// Loadd all expenses
+   
+	viewExpensesFunc(remainedExpenses)
+
+	
+	// expense number to be deleted 
+	var expenseNumber int;
+
+	fmt.Print("Enter the number of expense you want to delete:")
+	fmt.Scanln(&expenseNumber)
+
+	// Deleted ItemName
+	deletedExpenseName :=  remainedExpenses[expenseNumber - 1].Name
+
+	//Deleting Expenses 
+	remainedExpenses = append(remainedExpenses[:expenseNumber - 1], remainedExpenses[expenseNumber:]...)
+
+	 deletedExpenseMessage := fmt.Sprintf("%s expense deleted", deletedExpenseName)
+
+	fmt.Print(deletedExpenseMessage)
+	
+	return remainedExpenses
+	   
 }
 
+
+// View Total
+func viewTotalFunc (allExpenses []EXPENSESDATA){
+
+ total := 0 
+ for i := 0; i < len(allExpenses); i++ {
+  
+    total = total + allExpenses[i].Amount
+ }
+
+ fmt.Print("Your total expenses is ", total)
+
+}
 
 func main(){
 	allExpenses := []EXPENSESDATA{}
@@ -88,6 +123,15 @@ func main(){
 		allExpenses = addExpensesFunc(allExpenses)
 	case 2:
         viewExpensesFunc(allExpenses)
+	case 3:
+	 allExpenses = 	deleteExpense(allExpenses)
+	case 4:
+     viewTotalFunc(allExpenses)
+	case 5:
+		fmt.Println("Goodbye, your expenses are saved")
+		return
+	default:
+		fmt.Println("Invalid Input")
 	}
 
 	fmt.Println("\n Enter to continue")
