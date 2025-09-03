@@ -1,11 +1,9 @@
 package main
+
 import (
 	"fmt"
 	"time"
-
 )
-
-
 
 //
 func entryGuideLines () string {
@@ -54,6 +52,24 @@ fmt.Scanln(&expenseAmount)
 	return expensesData
 }
 
+// View Expenses Function
+func viewExpensesFunc (expensesData []EXPENSESDATA){
+
+	// loop through the slice
+	
+	for i := 0; i < len(expensesData); i++ {
+	allExpenses :=  fmt.Sprintf("%d.%s - $%d - %s \n", i +1, expensesData[i].Name, expensesData[i].Amount, expensesData[i].DateTime)
+		fmt.Print(allExpenses)
+	}
+
+}
+
+// Delete Expenses
+func deleteExpense() {
+
+	fmt.Print("Enter ")
+}
+
 
 func main(){
 	allExpenses := []EXPENSESDATA{}
@@ -71,7 +87,7 @@ func main(){
 	case 1:
 		allExpenses = addExpensesFunc(allExpenses)
 	case 2:
-
+        viewExpensesFunc(allExpenses)
 	}
 
 	fmt.Println("\n Enter to continue")
